@@ -1,0 +1,471 @@
+/* ===== RESET Y BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===== VARIABLES CSS ===== */
+:root {
+    /* Colores */
+    --primary-bg: #1e272e;
+    --secondary-bg: #485460;
+    --accent-bg: #808e90;
+    --related-bg: #2d3436;
+    --text-light: #dfe6e9;
+    --text-white: #fff;
+    --text-dark: #000;
+    --border-color: #000;
+    --white: white;
+    
+    /* Espaciado responsive */
+    --gap-xs: 0.8rem;
+    --gap-sm: 1.2rem;
+    --gap-md: 1.6rem;
+    --gap-lg: 2.4rem;
+    
+    /* Padding responsive */
+    --padding-xs: 1rem;
+    --padding-sm: 1.25rem;
+    --padding-md: 1.5rem;
+    --padding-lg: 2rem;
+    
+    /* Tipografía responsive */
+    --font-size-xs: 0.875rem;
+    --font-size-sm: 1rem;
+    --font-size-md: 1.125rem;
+    --font-size-lg: 1.25rem;
+    --font-size-xl: 1.5rem;
+    --font-size-2xl: 1.875rem;
+    --font-size-3xl: 2.25rem;
+    
+    /* Sombras */
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+    
+    /* Transiciones */
+    --transition-fast: all 0.15s ease;
+    --transition-normal: all 0.3s ease;
+    --transition-slow: all 0.5s ease;
+}
+
+/* ===== BODY Y FONDO ===== */
+body {
+    background-image: 
+        linear-gradient(45deg, transparent 20%, black 25%, transparent 25%), 
+        linear-gradient(-45deg, transparent 20%, black 25%, transparent 25%), 
+        linear-gradient(-45deg, transparent 75%, black 80%, transparent 0),
+        radial-gradient(gray 2px, transparent 0);
+    background-size: 30px 30px, 30px 30px;
+    font-family: 'Manjari', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* ===== TÍTULO PRINCIPAL ===== */
+.title {
+    padding: var(--padding-md) 0;
+    text-align: center;
+}
+
+.title h1 {
+    font-size: clamp(1.875rem, 4vw, 2.9rem);
+    font-weight: 700;
+    color: var(--text-white);
+    text-shadow: var(--shadow-md);
+    margin: 0;
+    letter-spacing: 0.05em;
+}
+
+/* ===== CONTAINER PRINCIPAL ===== */
+.container {
+    background-color: var(--white);
+    width: min(95%, 1200px);
+    margin: var(--gap-md) auto;
+    display: grid;
+    gap: var(--gap-md);
+    grid-template-columns: repeat(5, 1fr);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+}
+
+/* ===== ELEMENTOS BASE ===== */
+.container > .header,
+.container > .content,
+.container > .sidebar,
+.container > .footer,
+.container > div {
+    background-color: var(--white);
+    padding: var(--padding-md);
+    border: 1px solid var(--border-color);
+    transition: var(--transition-normal);
+}
+
+/* ===== HEADER Y FOOTER ===== */
+.container .header,
+.container .footer {
+    grid-column: 1/6;
+    background-color: var(--primary-bg);
+    color: var(--text-white);
+    text-align: center;
+}
+
+.container .header {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    letter-spacing: 0.025em;
+}
+
+.container .footer h4 {
+    font-size: var(--font-size-lg);
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+}
+
+.container .footer p {
+    font-size: var(--font-size-sm);
+    line-height: 1.6;
+    opacity: 0.9;
+}
+
+/* ===== CONTENIDO PRINCIPAL ===== */
+.container .content {
+    grid-column: span 3;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-sm);
+}
+
+.content > .article {
+    background-color: var(--accent-bg);
+    padding: var(--padding-md);
+    border-radius: 6px;
+    color: var(--text-light);
+    transition: var(--transition-normal);
+    border: none;
+}
+
+.content > .article:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.content .article h2 {
+    font-size: var(--font-size-xl);
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    color: var(--text-white);
+}
+
+.content .article p {
+    font-size: var(--font-size-sm);
+    line-height: 1.6;
+    margin-bottom: 0.5rem;
+    opacity: 0.95;
+}
+
+.content .article p:last-child {
+    margin-bottom: 0;
+}
+
+/* ===== SIDEBAR ===== */
+.container > .sidebar {
+    grid-column: span 2;
+    background-color: var(--secondary-bg);
+    color: var(--text-white);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: var(--gap-md);
+}
+
+.sidebar > div {
+    width: 100%;
+    text-align: center;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+    padding: var(--padding-sm);
+    transition: var(--transition-normal);
+    border: none;
+}
+
+.sidebar > div:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+.container .sidebar img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    margin-bottom: 0.75rem;
+    transition: var(--transition-normal);
+}
+
+.sidebar img:hover {
+    transform: scale(1.02);
+}
+
+.sidebar p {
+    font-size: var(--font-size-xs);
+    line-height: 1.5;
+    opacity: 0.9;
+}
+
+/* ===== POSTS RELACIONADOS ===== */
+.container > .related-post {
+    background-color: var(--related-bg);
+    color: var(--text-white);
+    height: 180px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: var(--font-size-md);
+    font-weight: 500;
+    text-align: center;
+    border-radius: 6px;
+    transition: var(--transition-slow);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.container > .related-post::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+    transition: var(--transition-slow);
+}
+
+.container > .related-post:hover::before {
+    left: 100%;
+}
+
+.container > .related-post:hover {
+    color: var(--text-dark);
+    background-color: var(--white);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* ===== RESPONSIVE BREAKPOINTS ===== */
+
+/* Extra Small devices (phones, menos de 576px) */
+@media screen and (max-width: 575px) {
+    :root {
+        --gap-md: 0.8rem;
+        --padding-md: 1rem;
+        --padding-sm: 0.75rem;
+    }
+    
+    .container {
+        width: 98%;
+        margin: var(--gap-xs) auto;
+        grid-template-columns: 1fr;
+        gap: var(--gap-xs);
+    }
+    
+    .container .header,
+    .container .content,
+    .container .sidebar,
+    .container .footer,
+    .container .related-post {
+        grid-column: 1/-1;
+    }
+    
+    .content > .article {
+        padding: var(--padding-sm);
+    }
+    
+    .content .article h2 {
+        font-size: var(--font-size-lg);
+    }
+    
+    .container > .related-post {
+        height: 120px;
+        font-size: var(--font-size-sm);
+    }
+    
+    .sidebar {
+        flex-direction: column;
+        gap: var(--gap-sm);
+    }
+}
+
+/* Small devices (landscape phones, 576px y más) */
+@media screen and (min-width: 576px) and (max-width: 767px) {
+    .container {
+        width: 95%;
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .container .header,
+    .container .footer {
+        grid-column: 1/-1;
+    }
+    
+    .container .content {
+        grid-column: 1/-1;
+    }
+    
+    .container .sidebar {
+        grid-column: 1/-1;
+        flex-direction: row;
+        gap: var(--gap-sm);
+    }
+    
+    .sidebar > div {
+        flex: 1;
+    }
+    
+    .container .related-post {
+        grid-column: span 1;
+        height: 150px;
+    }
+}
+
+/* Medium devices (tablets, 768px y más) */
+@media screen and (min-width: 768px) and (max-width: 991px) {
+    .container {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    
+    .container .header,
+    .container .footer {
+        grid-column: 1/-1;
+    }
+    
+    .container .content {
+        grid-column: span 3;
+    }
+    
+    .container .sidebar {
+        grid-column: span 1;
+        flex-direction: column;
+    }
+    
+    .container .related-post {
+        grid-column: span 2;
+    }
+}
+
+/* Large devices (desktops, 992px y más) */
+@media screen and (min-width: 992px) and (max-width: 1199px) {
+    .container {
+        width: 90%;
+        grid-template-columns: repeat(5, 1fr);
+    }
+    
+    .container .header,
+    .container .footer {
+        grid-column: 1/-1;
+    }
+    
+    .container .content {
+        grid-column: span 3;
+    }
+    
+    .container .sidebar {
+        grid-column: span 2;
+    }
+}
+
+/* Extra large devices (large desktops, 1200px y más) */
+@media screen and (min-width: 1200px) {
+    .container {
+        width: 85%;
+        max-width: 1400px;
+    }
+    
+    .content .article h2 {
+        font-size: var(--font-size-2xl);
+    }
+    
+    .content .article p {
+        font-size: var(--font-size-md);
+    }
+    
+    .container > .related-post {
+        height: 200px;
+        font-size: var(--font-size-lg);
+    }
+}
+
+/* ===== ORIENTACIÓN LANDSCAPE EN MÓVILES ===== */
+@media screen and (max-height: 500px) and (orientation: landscape) {
+    .title {
+        padding: var(--padding-xs) 0;
+    }
+    
+    .title h1 {
+        font-size: var(--font-size-xl);
+    }
+    
+    .container {
+        margin: var(--gap-xs) auto;
+    }
+    
+    .container > .related-post {
+        height: 100px;
+    }
+}
+
+/* ===== UTILIDADES DE ACCESIBILIDAD ===== */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ===== MODO OSCURO (si el usuario lo prefiere) ===== */
+@media (prefers-color-scheme: dark) {
+    .container {
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+}
+
+/* ===== ESTADOS DE FOCUS PARA ACCESIBILIDAD ===== */
+.container > .related-post:focus {
+    outline: 2px solid #007bff;
+    outline-offset: 2px;
+}
+
+.sidebar img:focus {
+    outline: 2px solid #007bff;
+    outline-offset: 2px;
+}
+
+/* ===== MEJORAS DE RENDIMIENTO ===== */
+.sidebar img {
+    loading: lazy;
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+    body {
+        background: white !important;
+        color: black !important;
+    }
+    
+    .container {
+        box-shadow: none !important;
+        border: 1px solid #000 !important;
+    }
+    
+    .container > .related-post:hover,
+    .content > .article:hover {
+        transform: none !important;
+        box-shadow: none !important;
+    }
+}
